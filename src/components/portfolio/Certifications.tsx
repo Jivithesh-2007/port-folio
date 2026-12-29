@@ -1,5 +1,13 @@
 import { useState } from "react";
-import { BadgeCheck, ChevronDown, ChevronUp, Expand } from "lucide-react";
+import {
+  BadgeCheck,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  Expand,
+  Search,
+} from "lucide-react";
 import {
   FEATURED_CERTIFICATIONS,
   OTHER_CERTIFICATIONS,
@@ -22,12 +30,23 @@ const COLLAPSED_COUNT = 12;
 
 export function Certifications() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
+  const [search, setSearch] = useState("");
   const [expanded, setExpanded] = useState(false);
   const [active, setActive] = useState<Certification | null>(null);
 
-  const rest = OTHER_CERTIFICATIONS.filter((c) => filter === "All" || c.group === filter);
-  const visible = expanded ? rest : rest.slice(0, COLLAPSED_COUNT);
+  const q = search.trim().toLowerCase();
+  const rest = OTHER_CERTIFICATIONS.filter(
+    (c) =>
+      (filter === "All" || c.group === filter) &&
+      (!q || c.title.toLowerCase().includes(q) || c.issuer.toLowerCase().includes(q)),
+  );
+  const visible = expanded || q ? rest : rest.slice(0, COLLAPSED_COUNT);
   const total = FEATURED_CERTIFICATIONS.length + OTHER_CERTIFICATIONS.length;
+  const activeFeatIdx = active
+    ? FEATURED_CERTIFICATIONS.findIndex(
+        (c) => c.issuer === active.issuer && c.title === active.title,
+      )
+    : -1;
 
   return (
     <Section
@@ -82,24 +101,37 @@ export function Certifications() {
         <p className="mono-label text-muted-foreground">All other credentials</p>
       </div>
 
-      <div className="mb-10 flex flex-wrap gap-2">
-        {FILTERS.map((f) => (
-          <button
-            key={f}
-            onClick={() => {
-              setFilter(f);
-              setExpanded(false);
-            }}
-            className={cn(
-              "rounded-full border px-4 py-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] transition-all duration-300 hover:-translate-y-0.5",
-              filter === f
-                ? "border-signal bg-signal/12 text-signal"
-                : "border-border bg-card/60 text-muted-foreground hover:border-signal/50 hover:text-foreground",
-            )}
-          >
-            {f}
-          </button>
-        ))}
+      <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-wrap gap-2">
+          {FILTERS.map((f) => (
+            <button
+              key={f}
+              onClick={() => {
+                setFilter(f);
+                setExpanded(false);
+              }}
+              className={cn(
+                "rounded-full border px-4 py-2 font-mono text-[0.68rem] uppercase tracking-[0.16em] transition-all duration-300 hover:-translate-y-0.5",
+                filter === f
+                  ? "border-signal bg-signal/12 text-signal"
+                  : "border-border bg-card/60 text-muted-foreground hover:border-signal/50 hover:text-foreground",
+              )}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
+        <div className="relative w-full sm:w-64">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search certificates..."
+            aria-label="Search certificates by title or issuer"
+            className="w-full rounded-full border border-border bg-card/70 py-2 pl-9 pr-4 font-mono text-xs outline-none transition-colors placeholder:text-muted-foreground focus:border-signal"
+          />
+        </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -170,13 +202,37 @@ export function Certifications() {
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="mono-label text-muted-foreground">{active.group}</span>
-              {active.id ? (
-                <span className="mono-label text-muted-foreground">ID: {active.id}</span>
-              ) : (
-                <span className="mono-label inline-flex items-center gap-1.5 text-signal">
-                  <BadgeCheck className="h-3.5 w-3.5" /> Verified credential
-                </span>
-              )}
+              <div className="flex items-center gap-3">
+                {active.id ? (
+                  <span className="mono-label text-muted-foreground">ID: {active.id}</span>
+                ) : (
+                  <span className="mono-label inline-flex items-center gap-1.5 text-signal">
+                    <BadgeCheck className="h-3.5 w-3.5" /> Verified credential
+                  </span>
+                )}
+                {activeFeatIdx >= 0 ? (
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={activeFeatIdx === 0}
+                      onClick={() => setActive(FEATURED_CERTIFICATIONS[activeFeatIdx - 1] ?? null)}
+                      aria-label="Previous certificate"
+                      className="grid h-7 w-7 place-items-center rounded-full border border-border text-muted-foreground hover:border-signal/60 hover:text-signal disabled:opacity-40"
+                    >
+                      <ChevronLeft className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={activeFeatIdx === FEATURED_CERTIFICATIONS.length - 1}
+                      onClick={() => setActive(FEATURED_CERTIFICATIONS[activeFeatIdx + 1] ?? null)}
+                      aria-label="Next certificate"
+                      className="grid h-7 w-7 place-items-center rounded-full border border-border text-muted-foreground hover:border-signal/60 hover:text-signal disabled:opacity-40"
+                    >
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                ) : null}
+              </div>
             </div>
           </div>
         ) : null}

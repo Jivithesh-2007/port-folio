@@ -28,9 +28,7 @@ export function Section({
             {label}
           </p>
           <h2 className="mt-4 text-3xl font-bold sm:text-5xl">{title}</h2>
-          {subtitle ? (
-            <p className="mono-label mt-3 text-muted-foreground">{subtitle}</p>
-          ) : null}
+          {subtitle ? <p className="mono-label mt-3 text-muted-foreground">{subtitle}</p> : null}
         </div>
         {children}
       </div>

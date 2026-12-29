@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { FileText, Menu, Moon, Sun, X } from "lucide-react";
+import { FileText, Menu, Moon, Search, Sparkles, Sun, X } from "lucide-react";
 import resume from "@/assets/resume.pdf.asset.json";
 import { assetUrl } from "@/lib/asset-url";
 import { NAV_LINKS } from "@/lib/portfolio-data";
 import { useActiveSection, useScrollProgress } from "@/hooks/use-motion";
 import { useTheme } from "@/hooks/use-theme";
+import { useExperience } from "@/components/experience/ExperienceProvider";
 import { cn } from "@/lib/utils";
 
 const SECTION_IDS = NAV_LINKS.map((l) => l.id);
@@ -15,6 +16,7 @@ export function SiteNav() {
   const active = useActiveSection(SECTION_IDS);
   const progress = useScrollProgress();
   const { theme, toggle } = useTheme();
+  const { openCommandPalette, cycleMotionMode, motionMode } = useExperience();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -61,6 +63,27 @@ export function SiteNav() {
           </ul>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={openCommandPalette}
+              aria-label="Open command palette"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-card/70 px-2.5 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:border-signal/60 hover:text-signal sm:h-9"
+            >
+              <Search className="h-3.5 w-3.5" />
+              <span className="hidden xl:inline">⌘K</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={cycleMotionMode}
+              aria-label={`Motion preference: ${motionMode}. Click to cycle.`}
+              title={`Motion: ${motionMode}`}
+              className="hidden h-8 items-center gap-1 rounded-full border border-border bg-card/70 px-2.5 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:border-signal/60 hover:text-signal sm:inline-flex sm:h-9"
+            >
+              <Sparkles className="h-3 w-3 text-signal" />
+              <span className="hidden xl:inline">{motionMode}</span>
+            </button>
+
             <a
               href={assetUrl(resume.url)}
               target="_blank"
@@ -87,7 +110,6 @@ export function SiteNav() {
               {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
-
         </nav>
 
         {open ? (
@@ -115,7 +137,6 @@ export function SiteNav() {
               </a>
             </li>
           </ul>
-
         ) : null}
 
         <div

@@ -43,7 +43,7 @@ export function LeetCode() {
               <div>
                 <p className="mono-label text-signal">Problems solved</p>
                 <p className="mt-3 font-display text-5xl font-bold tabular-nums sm:text-6xl">
-                  {isLoading ? "—" : solved?.all ?? 0}
+                  {isLoading ? "—" : (solved?.all ?? 0)}
                   <span className="ml-2 font-mono text-base font-normal text-muted-foreground">
                     / {total?.all ?? 0}
                   </span>
@@ -106,7 +106,9 @@ export function LeetCode() {
               label="Contest rating"
               value={data?.contest.rating ? Math.round(data.contest.rating).toString() : "—"}
               hint={
-                data?.contest.attended ? `${data.contest.attended} contests attended` : "No contests yet"
+                data?.contest.attended
+                  ? `${data.contest.attended} contests attended`
+                  : "No contests yet"
               }
             />
             <StatTile
