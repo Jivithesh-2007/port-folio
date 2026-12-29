@@ -192,9 +192,13 @@ export const ACHIEVEMENTS: Achievement[] = [
   },
 ];
 
+export type ProjectCategory = "APPLIED AI" | "AI & ROBOTICS" | "SYSTEMS & TOOLS" | "FULLSTACK";
+
 export type Project = {
+  id: string;
+  slug: string;
   spec: string;
-  category: "FULLSTACK" | "AI & ROBOTICS" | "AI & ALGORITHMIC" | "FRONTEND";
+  category: ProjectCategory;
   title: string;
   tagline: string;
   description: string;
@@ -203,94 +207,250 @@ export type Project = {
   role: string;
   status: string;
   stack: string[];
-  extra: number;
-  extraStack: string[];
+  githubUrl: string | null;
+  liveUrl?: string | null;
+  videoUrl?: string | null;
 };
 
 export const PROJECTS: Project[] = [
   {
+    id: "proofai-caselens",
+    slug: "proofai-caselens",
     spec: "SPEC_01",
-    category: "FULLSTACK",
-    title: "SERPOracle – AI-Powered SEO Intelligence",
-    tagline: "AI-powered SEO analytics & competitor intelligence platform",
+    category: "APPLIED AI",
+    title: "ProofAI & CaseLens — Verifiable Analytics",
+    tagline: "DATA VERIFICATION AND DOCUMENT EVIDENCE",
     description:
-      "AI-powered SEO analytics platform for rank tracking, keyword monitoring and competitor intelligence.",
+      "Check a sales calculation against the underlying data or trace a document answer back to the page that supports it.",
     overview:
-      "SERPOracle is an AI-powered SEO analytics platform that helps users analyse search engine rankings, monitor keyword performance, track competitors and generate actionable optimisation insights using AI-driven data analysis. It enables businesses to improve online visibility and make data-driven SEO decisions.",
+      "A revenue total is hard to trust when the calculation is hidden. ProofAI turns supported questions into explicit operations and checks the result with a second calculation. CaseLens applies the same principle to documents by showing the passages behind an answer.",
     highlights: [
-      "Tracks keyword rankings and search trends over time with historical comparisons.",
-      "Competitor performance monitoring across shared keyword sets.",
-      "AI-generated optimisation recommendations from ranking and content signals.",
-      "Dashboard-first reporting so non-technical teams can act on the data.",
+      "Calculates revenue, category rankings and return rates from structured data.",
+      "Checks results independently and flags requests such as incompatible currency comparisons.",
+      "Separates model predictions from verified calculations.",
+      "Locates supporting pages and flags conflicting details across documents.",
     ],
-    role: "Full-stack design, data pipeline and AI integration",
-    status: "Active build",
-    stack: ["React", "Node.js", "AI APIs"],
-    extra: 4,
-    extraStack: ["Express.js", "REST APIs", "Charting", "MySQL"],
+    role: "Analytics pipeline, verification logic and document retrieval",
+    status: "Research prototype",
+    stack: ["Python", "FastAPI", "CatBoost", "Pandas", "Document retrieval", "Pytest", "Docker"],
+    githubUrl: "https://github.com/Jivithesh-2007/proof_agent",
+    liveUrl: null,
   },
   {
+    id: "screenshotiq",
+    slug: "screenshotiq",
     spec: "SPEC_02",
-    category: "AI & ALGORITHMIC",
-    title: "EchoVerge – AI Mental Wellness & Emotion Analysis",
-    tagline: "NLP emotion detection with personalised wellness insights",
+    category: "APPLIED AI",
+    title: "ScreenshotIQ — Local Screenshot Search",
+    tagline: "ON-DEVICE SEARCH, CHANGE TRACKING AND REMINDERS",
     description:
-      "AI emotion analysis platform that reads emotion from text and returns personalised wellness insights.",
+      "Find a screenshot by what it contains, compare changes across captures and turn saved dates into reminders.",
     overview:
-      "EchoVerge is an AI-based emotion analysis and mental wellness platform that detects emotions from user text using Natural Language Processing and provides personalised insights, mood tracking and supportive recommendations to promote emotional well-being.",
+      "A screenshot can hold a deadline, a product price or a task that gets buried in a folder. ScreenshotIQ reads and categorises the contents locally, so users can search by meaning, revisit earlier captures and follow up on saved information.",
     highlights: [
-      "NLP pipeline that classifies emotion signals from free-form user text.",
-      "Mood tracking timeline that surfaces patterns across entries.",
-      "Personalised, supportive recommendations tuned to detected emotion.",
-      "Machine learning refinements to raise detection accuracy and engagement.",
+      "Extracts text with OCR and assigns categories with a trained classifier.",
+      "Identifies dates, amounts and other useful details in captured text.",
+      "Combines keyword search with local sentence embeddings.",
+      "Groups related observations over time and suggests reminders for follow-up.",
     ],
-    role: "NLP modelling and full-stack implementation",
-    status: "Active build",
-    stack: ["Python", "NLP", "Machine Learning"],
-    extra: 3,
-    extraStack: ["Scikit-learn", "React", "REST APIs"],
+    role: "OCR, machine learning, retrieval and desktop integration",
+    status: "Desktop prototype",
+    stack: [
+      "Python",
+      "RapidOCR",
+      "ONNX Runtime",
+      "PySide6",
+      "SQLite",
+      "scikit-learn",
+      "spaCy",
+      "MiniLM",
+    ],
+    githubUrl: null,
+    liveUrl: null,
   },
   {
+    id: "nivibot",
+    slug: "nivibot",
     spec: "SPEC_03",
     category: "AI & ROBOTICS",
-    title: "NIVIBOT – Autonomous Underwater Robot",
-    tagline: "Autonomous navigation and obstacle avoidance underwater",
+    title: "NIVIBOT — Underwater Microplastic Screening",
+    tagline: "ENVIRONMENTAL MONITORING WITH UNDERWATER ROBOTICS",
     description:
-      "Autonomous underwater robotic system capable of intelligent navigation and obstacle avoidance.",
+      "An underwater robot prototype for examining small water samples and flagging particles that may be microplastics.",
     overview:
-      "NIVIBOT is an autonomous underwater vehicle prototype built for the RoboFest Gujarat 5.0 competition. It combines sensor-driven decision logic with machine learning classification to navigate, hold depth and avoid obstacles without operator input.",
+      "Sampling a small part of a water body can help identify where closer inspection is warranted. NIVIBOT explored how an underwater vehicle could bring particle screening to a sampling location. The prototype focused on local observations, with suspected particles requiring further confirmation.",
     highlights: [
-      "Decision-tree based navigation logic driven by live sensor input.",
-      "Obstacle detection and avoidance routines tuned in test runs.",
-      "Advanced to Round 2 / Level-II Proof of Concept at Senior Level.",
-      "Built and tested as a four-member engineering team.",
+      "Built an underwater prototype for local water monitoring.",
+      "Focused on suspected microplastics within a limited sampling area.",
+      "Designed a sampling sequence that lets particles settle before image capture.",
+      "Planned a repeatable cycle for analysing images, recording results and flushing the chamber.",
     ],
-    role: "Control logic and ML classification",
-    status: "Competition prototype",
-    stack: ["Python", "Machine Learning", "Decision Trees"],
-    extra: 5,
-    extraStack: ["OpenCV", "Sensor Fusion", "Arduino", "NumPy", "Embedded C"],
+    role: "Underwater robotics and particle-screening workflow",
+    status: "Hardware rebuild pending",
+    stack: ["Underwater robotics", "Image analysis", "Embedded systems"],
+    githubUrl: null,
+    liveUrl: null,
   },
   {
+    id: "signspeak",
+    slug: "signspeak",
     spec: "SPEC_04",
-    category: "AI & ALGORITHMIC",
-    title: "JARON – Voice-Controlled macOS AI Assistant",
-    tagline: "Local voice AI assistant with a floating 3D avatar",
+    category: "AI & ROBOTICS",
+    title: "SignSpeak — ISL Fingerspelling to Speech",
+    tagline: "CAMERA-BASED ASSISTIVE COMMUNICATION",
     description:
-      "Voice-controlled personal AI assistant for macOS with a floating 3D SceneKit avatar, local speech pipeline, and LLM reasoning.",
+      "Turn supported Indian Sign Language fingerspelling gestures into text and read the assembled words aloud.",
     overview:
-      "JARON is a macOS voice-controlled personal AI assistant featuring an animated SwiftUI and SceneKit floating 3D avatar. It runs Silero VAD and Whisper Base English locally for speech detection and transcription, routes conversations through Ollama (Qwen3 4B Instruct) over LiveKit, synthesizes speech with Kokoro (driving jaw movement from playback volume), and stores explicit personal notes in SQLite.",
+      "SignSpeak lets a person spell supported letters in front of a camera. The system tracks hand positions, builds words from recognised gestures and speaks the resulting text. The training tools let developers collect examples and evaluate their own gesture classifiers.",
     highlights: [
-      "Animated SwiftUI & SceneKit floating 3D avatar with wake-word ('Hey JARON'), continuous listen, and mute modes.",
-      "Local speech and LLM pipeline using Silero VAD, Whisper Base English, Kokoro TTS, and Ollama (Qwen3 4B Instruct) over LiveKit.",
-      "macOS actions (battery status, app & folder launching) with one-time confirmation for uncertain matches, volume changes, and searches.",
-      "Explicit SQLite memory commands (/remember, /memories, /forget) backed by unit, room, and voice test suites.",
+      "Normalises landmarks from both hands into a consistent feature vector.",
+      "Supports recorded training samples and ONNX model inference.",
+      "Uses timing controls to avoid accidental repetitions while allowing doubled letters.",
+      "Runs speech output separately to keep the camera loop responsive.",
     ],
-    role: "Architecture, macOS 3D UI & local AI pipeline",
-    status: "Active prototype",
-    stack: ["SwiftUI", "Python", "Ollama"],
-    extra: 5,
-    extraStack: ["SceneKit", "LiveKit", "Whisper", "Kokoro", "SQLite"],
+    role: "Hand tracking, gesture classification and speech integration",
+    status: "Accessibility prototype",
+    stack: ["Python", "MediaPipe", "OpenCV", "scikit-learn", "ONNX Runtime", "FastAPI", "React"],
+    githubUrl: "https://github.com/Jivithesh-2007/SignSpeak",
+    liveUrl: null,
+  },
+  {
+    id: "robot-navigation",
+    slug: "robot-navigation",
+    spec: "SPEC_05",
+    category: "AI & ROBOTICS",
+    title: "Robot Navigation — Path Planning Simulator",
+    tagline: "VISION, MOTION CONTROL AND SIMULATED LIDAR",
+    description:
+      "Compare four routing algorithms on the same maps and watch a simulated robot replan when an obstacle blocks its path.",
+    overview:
+      "A robot needs to follow a feasible route even as its surroundings change. This 2D simulator converts map images into traversable grids, plans a route and steers a differential-drive robot along it. Saved benchmarks show the trade-off between path cost and search effort.",
+    highlights: [
+      "Converts map images into occupancy grids with OpenCV and supports CNN terrain classification.",
+      "Compares BFS, Dijkstra, Greedy and A* across three obstacle densities.",
+      "Combines simulated LiDAR with trajectory tracking and dynamic replanning.",
+      "In 150 paired simulation cases, A* matched Dijkstra’s recorded path cost while expanding 60.6% fewer nodes overall.",
+    ],
+    role: "Map processing, path planning, motion control and benchmarking",
+    status: "Benchmarked simulation",
+    stack: ["Python", "PyTorch", "OpenCV", "Pygame", "NumPy", "Matplotlib"],
+    githubUrl: "https://github.com/Jivithesh-2007/path_planning",
+    liveUrl: null,
+  },
+  {
+    id: "lectureiq",
+    slug: "lectureiq",
+    spec: "SPEC_06",
+    category: "APPLIED AI",
+    title: "LectureIQ — Study Kits from Lectures",
+    tagline: "LECTURE PROCESSING AND INTERACTIVE REVISION",
+    description:
+      "Upload a PDF or slide deck, generate a study kit and ask follow-up questions about the material.",
+    overview:
+      "Students often spend their first revision session reorganising slides. LectureIQ processes uploaded lecture files, generates structured study material and keeps earlier uploads available for later review. Students can ask questions using the generated material as context.",
+    highlights: [
+      "Accepts PDFs and PowerPoint lecture files.",
+      "Uses separate processing paths for PDF documents and parsed slide content.",
+      "Provides follow-up chat with study material and conversation history.",
+      "Supports guest access, upload history and usage quotas.",
+    ],
+    role: "Document processing, AI integration and full-stack development",
+    status: "Web application prototype",
+    stack: ["TypeScript", "React", "Gemini API", "Node.js", "Express", "Multer"],
+    githubUrl: "https://github.com/Jivithesh-2007/LectureIQ",
+    liveUrl: "https://lecture-iq-beta.vercel.app/",
+  },
+  {
+    id: "netroute",
+    slug: "netroute",
+    spec: "SPEC_07",
+    category: "SYSTEMS & TOOLS",
+    title: "NetRoute — Network Failure Simulator",
+    tagline: "PACKET ROUTING AND NETWORK RESILIENCE",
+    description:
+      "Take a router or connection offline in a simulated network and see which routes survive, change or disappear.",
+    overview:
+      "The shortest route by hop count can differ from the lowest-cost route. NetRoute lets users build or select a network, compare routing strategies and see how the topology responds to failure. It also identifies links and routers whose removal would split the network.",
+    highlights: [
+      "Visualises BFS and DFS traversal alongside Dijkstra’s weighted routes.",
+      "Identifies critical links and routers using graph connectivity analysis.",
+      "Simulates node and link failures and compares reachability.",
+      "Records timing and traversal metrics for repeatable comparisons.",
+    ],
+    role: "Routing algorithms, resilience analysis and visualisation",
+    status: "Interactive simulator",
+    stack: ["Python", "Streamlit", "Plotly", "Graph algorithms", "Pytest"],
+    githubUrl: "https://github.com/Jivithesh-2007/Netroute",
+    liveUrl: null,
+  },
+  {
+    id: "nexcart",
+    slug: "nexcart",
+    spec: "SPEC_08",
+    category: "FULLSTACK",
+    title: "Nexcart — Multi-Vendor Marketplace",
+    tagline: "COMMERCE WORKFLOWS FOR BUYERS, SELLERS AND ADMINISTRATORS",
+    description:
+      "Help buyers check out across sellers while each seller manages inventory, receives order updates and tracks fulfilment.",
+    overview:
+      "A single shopping cart can contain items from several sellers. Nexcart checks availability, handles payment confirmation and groups order information by seller. Separate dashboards support product management, seller approvals and order tracking.",
+    highlights: [
+      "Provides distinct buyer, seller and administrator workflows.",
+      "Checks inventory before payment and again when creating an order.",
+      "Verifies Stripe payment status before reducing stock.",
+      "Groups items by seller and sends real-time order notifications.",
+    ],
+    role: "Marketplace APIs, checkout and role-based dashboards",
+    status: "Full-stack application",
+    stack: ["React", "Node.js", "MongoDB", "Express", "Stripe", "Socket.IO", "JWT"],
+    githubUrl: "https://github.com/Jivithesh-2007/Nexcart",
+    liveUrl: null,
+  },
+  {
+    id: "gv-code",
+    slug: "gv-code",
+    spec: "SPEC_09",
+    category: "SYSTEMS & TOOLS",
+    title: "GV-Code — Desktop Code Editor",
+    tagline: "NATIVE FILE OPERATIONS AND AN INTEGRATED DEVELOPMENT WORKSPACE",
+    description:
+      "Open a local project, edit several files, run terminal commands and inspect Git status in one desktop workspace.",
+    overview:
+      "GV-Code brings common development tasks into a single Electron application. It connects the Monaco editor to local files, project settings and terminal sessions through a desktop process and a preload bridge.",
+    highlights: [
+      "Opens project folders and manages files from an explorer.",
+      "Supports multiple editor tabs and syntax highlighting.",
+      "Runs terminal sessions in the selected working directory.",
+      "Reads Git status and persists settings and recent projects.",
+    ],
+    role: "Desktop architecture, editor integration and native system APIs",
+    status: "Desktop prototype",
+    stack: ["Electron", "JavaScript", "Monaco Editor", "Node.js", "IPC", "Git"],
+    githubUrl: "https://github.com/Jivithesh-2007/GV-Code",
+    liveUrl: null,
+  },
+  {
+    id: "linkedlens",
+    slug: "linkedlens",
+    spec: "SPEC_10",
+    category: "APPLIED AI",
+    title: "LinkedLens — Professional Profile Review",
+    tagline: "PROFILE ANALYSIS AND CAREER DEVELOPMENT",
+    description:
+      "Review a LinkedIn profile export, identify missing skills or vague wording and get suggested edits for individual sections.",
+    overview:
+      "A student applying for internships may struggle to describe what they built or which skills they used. LinkedLens extracts profile text from a PDF, evaluates its sections and suggests clearer wording and learning priorities.",
+    highlights: [
+      "Extracts text from uploaded LinkedIn PDF exports.",
+      "Reviews headlines, experience descriptions, skills and completeness.",
+      "Highlights missing keywords and suggests section-specific rewrites.",
+      "Turns skill gaps into suggested learning priorities.",
+    ],
+    role: "PDF extraction, AI-assisted review and results interface",
+    status: "Web application prototype",
+    stack: ["TypeScript", "React", "Node.js", "Express", "Gemini API", "pdf-parse"],
+    githubUrl: "https://github.com/Jivithesh-2007/LinkedLens",
+    liveUrl: null,
   },
 ];
 

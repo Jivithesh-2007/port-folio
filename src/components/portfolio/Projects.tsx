@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { ArrowUpRight, Layers, Target } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Layers, Target } from "lucide-react";
 import { PROJECTS, type Project } from "@/lib/portfolio-data";
 import { cn } from "@/lib/utils";
 import { Modal } from "./Modal";
 import { Reveal, Section } from "./Section";
 
-const FILTERS = ["ALL", "FULLSTACK", "AI & ROBOTICS", "AI & ALGORITHMIC", "FRONTEND"] as const;
+const FILTERS = ["ALL", "APPLIED AI", "AI & ROBOTICS", "SYSTEMS & TOOLS", "FULLSTACK"] as const;
 
 export function Projects() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("ALL");
@@ -17,7 +17,7 @@ export function Projects() {
       id="projects"
       label="Selected Work"
       title="Projects built end to end"
-      subtitle="Full-stack platforms, applied AI models and autonomous robotics prototypes"
+      subtitle="Applied AI, robotics, developer tools and full-stack systems."
       className="border-y border-border"
     >
       <div className="mb-10 flex flex-wrap gap-2">
@@ -38,46 +38,53 @@ export function Projects() {
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map((project, i) => (
-          <Reveal key={project.spec} delay={i * 70} className="scene-3d">
-            <button
-              onClick={() => setActive(project)}
-              className="cert-card group glass flex h-full w-full flex-col rounded-2xl p-6 text-left"
-            >
-              <div className="relative w-full">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="mono-label text-signal">{project.spec}</span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal" />
-                </div>
-                <span className="mono-label mt-3 inline-block rounded-full border border-border bg-secondary/60 px-2.5 py-1 text-muted-foreground">
-                  {project.category}
-                </span>
-                <h3 className="mt-4 font-display text-lg font-bold leading-snug">
-                  {project.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {project.description}
-                </p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {project.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-md border border-border bg-secondary/60 px-2 py-1 font-mono text-[0.65rem] text-muted-foreground"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                  <span className="rounded-md border border-border bg-secondary/60 px-2 py-1 font-mono text-[0.65rem] text-signal">
-                    +{project.extra}
+        {visible.map((project, i) => {
+          const visibleStack = project.stack.slice(0, 3);
+          const remainingCount = project.stack.length - visibleStack.length;
+
+          return (
+            <Reveal key={project.id} delay={i * 70} className="scene-3d">
+              <button
+                onClick={() => setActive(project)}
+                className="cert-card group glass flex h-full w-full flex-col rounded-2xl p-6 text-left"
+              >
+                <div className="relative flex h-full w-full flex-col">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="mono-label text-signal">{project.spec}</span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal" />
+                  </div>
+                  <span className="mono-label mt-3 inline-block w-fit rounded-full border border-border bg-secondary/60 px-2.5 py-1 text-muted-foreground">
+                    {project.category}
+                  </span>
+                  <h3 className="mt-4 font-display text-lg font-bold leading-snug">
+                    {project.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    {project.description}
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {visibleStack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md border border-border bg-secondary/60 px-2 py-1 font-mono text-[0.65rem] text-muted-foreground"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                    {remainingCount > 0 ? (
+                      <span className="rounded-md border border-border bg-secondary/60 px-2 py-1 font-mono text-[0.65rem] text-signal">
+                        +{remainingCount}
+                      </span>
+                    ) : null}
+                  </div>
+                  <span className="mono-label mt-auto inline-flex items-center gap-2 pt-6 text-muted-foreground transition-colors duration-300 group-hover:text-signal">
+                    View details
                   </span>
                 </div>
-                <span className="mono-label mt-6 inline-flex items-center gap-2 text-muted-foreground transition-colors duration-300 group-hover:text-signal">
-                  View details
-                </span>
-              </div>
-            </button>
-          </Reveal>
-        ))}
+              </button>
+            </Reveal>
+          );
+        })}
       </div>
 
       <Modal
@@ -124,7 +131,7 @@ export function Projects() {
                 <Layers className="h-3.5 w-3.5" /> Full stack
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
-                {[...active.stack, ...active.extraStack].map((tech) => (
+                {active.stack.map((tech) => (
                   <span
                     key={tech}
                     className="rounded-md border border-border bg-secondary/60 px-2.5 py-1 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted-foreground"
@@ -134,6 +141,44 @@ export function Projects() {
                 ))}
               </div>
             </div>
+
+            {active.githubUrl || active.liveUrl || active.videoUrl ? (
+              <div className="flex flex-wrap items-center gap-5 border-t border-border/70 pt-5">
+                {active.githubUrl ? (
+                  <a
+                    href={active.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mono-label inline-flex items-center gap-1.5 text-muted-foreground transition-colors duration-300 hover:text-signal"
+                  >
+                    View on GitHub
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                ) : null}
+                {active.liveUrl ? (
+                  <a
+                    href={active.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mono-label inline-flex items-center gap-1.5 text-muted-foreground transition-colors duration-300 hover:text-signal"
+                  >
+                    Live Demo
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                ) : null}
+                {active.videoUrl ? (
+                  <a
+                    href={active.videoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mono-label inline-flex items-center gap-1.5 text-muted-foreground transition-colors duration-300 hover:text-signal"
+                  >
+                    Video
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                ) : null}
+              </div>
+            ) : null}
           </div>
         ) : null}
       </Modal>
