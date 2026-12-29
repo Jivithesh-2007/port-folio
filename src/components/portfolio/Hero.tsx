@@ -1,7 +1,6 @@
 import { ArrowDown, ArrowUpRight, FileText, Mail } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import avatar from "@/assets/avatar.png.asset.json";
-import resume from "@/assets/resume.pdf.asset.json";
 import { assetUrl } from "@/lib/asset-url";
 import { useTilt } from "@/hooks/use-motion";
 import { NeuralField } from "@/components/experience/NeuralField";
@@ -260,7 +259,7 @@ export function Hero() {
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
             <a
-              href={assetUrl(resume.url)}
+              href="/Jivithesh_A_S_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="external"

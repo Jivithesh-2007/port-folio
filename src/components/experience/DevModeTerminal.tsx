@@ -1,7 +1,5 @@
 import { useState } from "react";
 import { Terminal, X } from "lucide-react";
-import resume from "@/assets/resume.pdf.asset.json";
-import { assetUrl } from "@/lib/asset-url";
 import { ACHIEVEMENTS, PROJECTS, SKILL_GROUPS, TIMELINE } from "@/lib/portfolio-data";
 import { useTheme } from "@/hooks/use-theme";
 import { useExperience } from "./ExperienceProvider";
@@ -51,7 +49,7 @@ export function DevModeTerminal({ onOpenProject }: { onOpenProject: (slug: strin
     } else if (base === "achievements") {
       out = ACHIEVEMENTS.map((a) => `${a.code} · ${a.title} (${a.result})`);
     } else if (base === "resume") {
-      window.open(assetUrl(resume.url), "_blank", "noopener,noreferrer");
+      window.open("/Jivithesh_A_S_Resume.pdf", "_blank", "noopener,noreferrer");
       out = ["Opening resume PDF in new tab."];
     } else if (base === "github") {
       window.open("https://github.com/Jivithesh-2007/", "_blank", "noopener,noreferrer");

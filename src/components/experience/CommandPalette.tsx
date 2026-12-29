@@ -1,6 +1,4 @@
 import { toast } from "sonner";
-import resume from "@/assets/resume.pdf.asset.json";
-import { assetUrl } from "@/lib/asset-url";
 import { NAV_LINKS, PROJECTS } from "@/lib/portfolio-data";
 import { useTheme } from "@/hooks/use-theme";
 import {
@@ -66,7 +64,7 @@ export function CommandPalette({ onOpenProject }: { onOpenProject: (slug: string
           <CommandItem
             onSelect={() => {
               closeOverlays();
-              window.open(assetUrl(resume.url), "_blank", "noopener,noreferrer");
+              window.open("/Jivithesh_A_S_Resume.pdf", "_blank", "noopener,noreferrer");
             }}
           >
             View Resume (PDF)

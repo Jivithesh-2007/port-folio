@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Minimize2, Send, X } from "lucide-react";
-import resume from "@/assets/resume.pdf.asset.json";
-import { assetUrl } from "@/lib/asset-url";
 import { PROJECTS, SKILL_GROUPS } from "@/lib/portfolio-data";
 import { useExperience } from "./ExperienceProvider";
 
@@ -111,7 +109,7 @@ export function JaronAssistant({ onOpenProject }: { onOpenProject: (slug: string
       return {
         text: "You can open Jivithesh's resume PDF directly in a new tab.",
         actionLabel: "View Resume",
-        onAction: () => window.open(assetUrl(resume.url), "_blank", "noopener,noreferrer"),
+        onAction: () => window.open("/Jivithesh_A_S_Resume.pdf", "_blank", "noopener,noreferrer"),
       };
     }
 
