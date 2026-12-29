@@ -1,11 +1,32 @@
-import certRedHat from "@/assets/certs/redhat-rh124.png.asset.json";
-import certDcPython from "@/assets/certs/datacamp-python-fundamentals.png.asset.json";
-import certDcGit from "@/assets/certs/datacamp-git-fundamentals.png.asset.json";
-import certCiscoAi from "@/assets/certs/cisco-modern-ai.png.asset.json";
-import certCiscoJs from "@/assets/certs/cisco-js-essentials.png.asset.json";
-import certOpenCv from "@/assets/certs/opencv-bootcamp.png.asset.json";
-import certHelsinki from "@/assets/certs/elements-of-ai.png.asset.json";
-import certIbmData from "@/assets/certs/ibm-intro-data-concepts.png.asset.json";
+import certElementsOfAi from "@/assets/certs/AI.png";
+import certKaggleMl from "@/assets/certs/ML.png";
+import certKagglePython from "@/assets/certs/Python.jpg";
+import certGuviFullStack from "@/assets/certs/GUVI Certification.png";
+import certIntelAppreciate from "@/assets/certs/JIVITHESH A S_AI_APPRECIATE_CERTIFICATE.png";
+import certIntelAware from "@/assets/certs/JIVITHESH A S_AI_AWARE_CERTIFICATE.png";
+import certDcPythonToolbox from "@/assets/certs/Screenshot 2026-08-26 at 8.32.21 PM.png";
+import certDcDataTypes from "@/assets/certs/Screenshot 2026-08-26 at 8.32.35 PM.png";
+import certDcIntermediatePython from "@/assets/certs/Screenshot 2026-08-26 at 8.32.46 PM.png";
+import certDcPythonFundamentals from "@/assets/certs/Screenshot 2026-08-26 at 8.32.57 PM.png";
+import certDcIntroPython from "@/assets/certs/Screenshot 2026-08-26 at 8.33.08 PM.png";
+import certDcGitFundamentals from "@/assets/certs/Screenshot 2026-08-26 at 8.33.18 PM.png";
+import certDcAdvancedGit from "@/assets/certs/Screenshot 2026-08-26 at 8.33.28 PM.png";
+import certDcGithubConcepts from "@/assets/certs/Screenshot 2026-08-26 at 8.33.38 PM.png";
+import certDcIntermediateGit from "@/assets/certs/Screenshot 2026-08-26 at 8.36.47 PM.png";
+import certDcIntroGit from "@/assets/certs/Screenshot 2026-08-26 at 8.36.58 PM.png";
+import certKodeKloudLinux from "@/assets/certs/Screenshot 2026-08-26 at 8.50.15 PM.png";
+import certKodeKloudDocker from "@/assets/certs/Screenshot 2026-08-26 at 8.50.27 PM.png";
+import certSimplilearnCopilot from "@/assets/certs/simplilearn-copilot-prompt-eng.png";
+import certCodtechC from "@/assets/certs/codtech-c-internship.png";
+import certIbmIntroAi from "@/assets/certs/ibm-skillsbuild-intro-ai.png";
+import certGoogleCloudGenAi from "@/assets/certs/google-cloud-intro-genai.png";
+import certIeeeMindSync from "@/assets/certs/ieee-mindsync.png";
+import certOpenCvPython from "@/assets/certs/opencv-python-beginners.png";
+import certEdutaClaudeAi from "@/assets/certs/eduta-claude-ai.png";
+import certHackerRankCss from "@/assets/certs/hackerrank-css-basics.png";
+import certGoogleGemini from "@/assets/certs/google-gemini-certified-student.png";
+import certMicrosoftCopilot from "@/assets/certs/microsoft-copilot-startups.png";
+import certOracleOciAi from "@/assets/certs/oracle-oci-ai-foundations.png";
 import achRobofest from "@/assets/certs/robofest-gujarat.png.asset.json";
 import { assetUrl } from "@/lib/asset-url";
 
@@ -170,7 +191,6 @@ export const ACHIEVEMENTS: Achievement[] = [
     ],
   },
 ];
-
 
 export type Project = {
   spec: string;
@@ -381,7 +401,8 @@ export const PROJECTS: Project[] = [
     category: "FRONTEND",
     title: "Quiz Master – Interactive Quiz Application",
     tagline: "Dynamic question generation with analytics",
-    description: "Interactive quiz platform with dynamic question generation, scoring, and analytics.",
+    description:
+      "Interactive quiz platform with dynamic question generation, scoring, and analytics.",
     overview:
       "A React quiz application with dynamically generated question sets, live scoring and a post-attempt analytics view highlighting weak areas.",
     highlights: [
@@ -443,8 +464,7 @@ export const TIMELINE: TimelineEntry[] = [
     role: "Trainee",
     org: "IT Training Hub – Karunya University",
     location: "Coimbatore, Tamil Nadu",
-    summary:
-      "Enrolled in the IT Training Hub program at Karunya University.",
+    summary: "Enrolled in the IT Training Hub program at Karunya University.",
     points: [
       "Developing industry-relevant technical skills through structured training and hands-on lab sessions.",
       "Working on real-world problem statements with guidance from experienced faculty and mentors.",
@@ -475,64 +495,260 @@ export type Certification = {
 };
 
 const CERT_IMAGES: Record<string, string> = {
-  "RED HAT|Red Hat System Administration": assetUrl(certRedHat.url),
-  "DATACAMP|Python Programming Fundamentals": assetUrl(certDcPython.url),
-  "DATACAMP|Git Fundamentals": assetUrl(certDcGit.url),
-  "CISCO|Introduction To Modern AI": assetUrl(certCiscoAi.url),
-  "CISCO|Javascript Essentials 1": assetUrl(certCiscoJs.url),
-  "OPENCV UNIVERSITY|OpenCV Bootcamp": assetUrl(certOpenCv.url),
-  "UNIVERSITY OF HELSINKI|Introduction to Artificial Intelligence": assetUrl(certHelsinki.url),
-  "IBM SKILLSBUILD|Introduction to Data Concepts": assetUrl(certIbmData.url),
+  "UNIVERSITY OF HELSINKI|Introduction to Artificial Intelligence": certElementsOfAi,
+  "KAGGLE|Intro To Machine Learning": certKaggleMl,
+  "KAGGLE|Python": certKagglePython,
+  "GUVI|Full-Stack Developer Roadmap": certGuviFullStack,
+  "INTEL|AI APPRECIATE": certIntelAppreciate,
+  "INTEL|AI AWARE": certIntelAware,
+  "DATACAMP|Python Toolbox": certDcPythonToolbox,
+  "DATACAMP|Data Types in Python": certDcDataTypes,
+  "DATACAMP|Intermediate Python for Developers": certDcIntermediatePython,
+  "DATACAMP|Python Programming Fundamentals": certDcPythonFundamentals,
+  "DATACAMP|Introduction to Python for Developers": certDcIntroPython,
+  "DATACAMP|Git Fundamentals": certDcGitFundamentals,
+  "DATACAMP|Advanced Git": certDcAdvancedGit,
+  "DATACAMP|Introduction to GitHub Concepts": certDcGithubConcepts,
+  "DATACAMP|Intermediate Git": certDcIntermediateGit,
+  "DATACAMP|Introduction to Git": certDcIntroGit,
+  "KODEKLOUD|Crash Course: Linux For Absolute Beginners": certKodeKloudLinux,
+  "KODEKLOUD|Crash Course: Docker For Absolute Beginners": certKodeKloudDocker,
+  "SIMPLILEARN|Introduction to Prompt Engineering with GitHub Copilot": certSimplilearnCopilot,
+  "CODTECH IT SOLUTIONS|Internship On C Programming": certCodtechC,
+  "IBM SKILLSBUILD|Introduction to Artificial Intelligence": certIbmIntroAi,
+  "GOOGLE CLOUD SKILLS BOOST|Introduction To Generative AI": certGoogleCloudGenAi,
+  "IEEE COMPUTER SOCIETY|MindSync": certIeeeMindSync,
+  "OPENCV UNIVERSITY|Python For Beginners": certOpenCvPython,
+  "EDUTA.ORG|Claude AI for Beginners: A Simple Guide to Getting Started": certEdutaClaudeAi,
+  "HACKERRANK|CSS Basics": certHackerRankCss,
+  "GOOGLE|Gemini Certified Student": certGoogleGemini,
+  "MICROSOFT|Introduction to Copilot for Startups": certMicrosoftCopilot,
+  "ORACLE|Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate": certOracleOciAi,
 };
 
 const CERTIFICATION_LIST: Certification[] = [
-  { issuer: "IBM SKILLSBUILD", title: "Introduction to Data Concepts", date: "JUL 2026", id: "ALM-COURSE_4058922", group: "Python & Data Science" },
-  { issuer: "EDUTA.ORG", title: "Claude AI for Beginners: A Simple Guide to Getting Started", date: "JUN 2026", group: "AI & GenAI" },
+  {
+    issuer: "KODEKLOUD",
+    title: "Crash Course: Linux For Absolute Beginners",
+    date: "JUL 2026",
+    id: "3f0f0d74-b7c2-4b6f-bfce-5f8df8aee86f",
+    group: "Git & Frontend",
+  },
+  {
+    issuer: "KODEKLOUD",
+    title: "Crash Course: Docker For Absolute Beginners",
+    date: "JUL 2026",
+    id: "056b049d-ef0f-4dd1-910c-a93d22eec393",
+    group: "Google & Cloud",
+  },
+  {
+    issuer: "IBM SKILLSBUILD",
+    title: "Introduction to Data Concepts",
+    date: "JUL 2026",
+    id: "ALM-COURSE_4058922",
+    group: "Python & Data Science",
+  },
+  {
+    issuer: "GUVI",
+    title: "Full-Stack Developer Roadmap",
+    date: "JUN 2026",
+    group: "Git & Frontend",
+  },
+  {
+    issuer: "IBM SKILLSBUILD",
+    title: "Introduction to Artificial Intelligence",
+    date: "JUN 2026",
+    id: "ALM-COURSE_4058918",
+    group: "AI & GenAI",
+  },
+  {
+    issuer: "EDUTA.ORG",
+    title: "Claude AI for Beginners: A Simple Guide to Getting Started",
+    date: "JUN 2026",
+    group: "AI & GenAI",
+  },
   { issuer: "IBM", title: "Web Development Basics", date: "MAY 2026", group: "Git & Frontend" },
   { issuer: "ANTHROPIC", title: "Claude 101", date: "MAY 2026", group: "AI & GenAI" },
-  { issuer: "GOOGLE", title: "Google Cloud Digital Leader", date: "MAY 2026", id: "f9a12b30f3e34ab4811be974b497f8b7", group: "Google & Cloud" },
+  {
+    issuer: "GOOGLE",
+    title: "Google Cloud Digital Leader",
+    date: "MAY 2026",
+    id: "f9a12b30f3e34ab4811be974b497f8b7",
+    group: "Google & Cloud",
+  },
   { issuer: "CAREER CRAFT ACADEMY", title: "Cyberops", date: "MAR 2026", group: "Git & Frontend" },
-  { issuer: "RED HAT", title: "Red Hat System Administration", date: "MAR 2026", group: "Git & Frontend" },
+  {
+    issuer: "RED HAT",
+    title: "Red Hat System Administration",
+    date: "MAR 2026",
+    group: "Git & Frontend",
+  },
   { issuer: "DATACAMP", title: "Python Toolbox", date: "JAN 2026", group: "DataCamp" },
   { issuer: "DATACAMP", title: "Data Types in Python", date: "JAN 2026", group: "DataCamp" },
-  { issuer: "DATACAMP", title: "Intermediate Python for Developers", date: "JAN 2026", group: "DataCamp" },
-  { issuer: "DATACAMP", title: "Python Programming Fundamentals", date: "JAN 2026", group: "DataCamp" },
-  { issuer: "DATACAMP", title: "Introduction to Python for Developers", date: "JAN 2026", group: "DataCamp" },
+  {
+    issuer: "DATACAMP",
+    title: "Intermediate Python for Developers",
+    date: "JAN 2026",
+    group: "DataCamp",
+  },
+  {
+    issuer: "DATACAMP",
+    title: "Python Programming Fundamentals",
+    date: "JAN 2026",
+    group: "DataCamp",
+  },
+  {
+    issuer: "DATACAMP",
+    title: "Introduction to Python for Developers",
+    date: "JAN 2026",
+    group: "DataCamp",
+  },
   { issuer: "DATACAMP", title: "Git Fundamentals", date: "JAN 2026", group: "DataCamp" },
   { issuer: "DATACAMP", title: "Advanced Git", date: "JAN 2026", group: "DataCamp" },
-  { issuer: "DATACAMP", title: "Introduction to GitHub Concepts", date: "JAN 2026", group: "DataCamp" },
+  {
+    issuer: "DATACAMP",
+    title: "Introduction to GitHub Concepts",
+    date: "JAN 2026",
+    group: "DataCamp",
+  },
   { issuer: "DATACAMP", title: "Intermediate Git", date: "JAN 2026", group: "DataCamp" },
   { issuer: "DATACAMP", title: "Introduction to Git", date: "JAN 2026", group: "DataCamp" },
-  { issuer: "MATLAB@UCL", title: "MATLAB Onramp", date: "JAN 2026", group: "Python & Data Science" },
-  { issuer: "GOVERNMENT OF GUJARAT", title: "RoboFest Gujarat 5.0 – Ideation & Proof of Concept", date: "DEC 2025", group: "AI & GenAI" },
-  { issuer: "SIMPLILEARN", title: "Python For Beginners", date: "JAN 2026", group: "Python & Data Science" },
-  { issuer: "GOOGLE", title: "Gemini Certified Student", date: "DEC 2025", group: "Google & Cloud" },
-  { issuer: "SIMPLILEARN", title: "Introduction To Generative AI Studio", date: "DEC 2025", group: "AI & GenAI" },
-  { issuer: "SIMPLILEARN", title: "Introduction to Prompt Engineering with GitHub Copilot", date: "DEC 2025", group: "AI & GenAI" },
+  {
+    issuer: "MATLAB@UCL",
+    title: "MATLAB Onramp",
+    date: "JAN 2026",
+    group: "Python & Data Science",
+  },
+  {
+    issuer: "GOVERNMENT OF GUJARAT",
+    title: "RoboFest Gujarat 5.0 – Ideation & Proof of Concept",
+    date: "DEC 2025",
+    group: "AI & GenAI",
+  },
+  {
+    issuer: "SIMPLILEARN",
+    title: "Python For Beginners",
+    date: "JAN 2026",
+    group: "Python & Data Science",
+  },
+  {
+    issuer: "GOOGLE",
+    title: "Gemini Certified Student",
+    date: "DEC 2025",
+    group: "Google & Cloud",
+  },
+  {
+    issuer: "SIMPLILEARN",
+    title: "Introduction To Generative AI Studio",
+    date: "DEC 2025",
+    group: "AI & GenAI",
+  },
+  {
+    issuer: "SIMPLILEARN",
+    title: "Introduction to Prompt Engineering with GitHub Copilot",
+    date: "DEC 2025",
+    group: "AI & GenAI",
+  },
   { issuer: "IEEE COMPUTER SOCIETY", title: "MindSync", date: "SEP 2025", group: "AI & GenAI" },
   { issuer: "CISCO", title: "Introduction To Modern AI", date: "NOV 2025", group: "AI & GenAI" },
-  { issuer: "CISCO", title: "Python Essentials 1", date: "NOV 2025", group: "Python & Data Science" },
+  {
+    issuer: "CISCO",
+    title: "Python Essentials 1",
+    date: "NOV 2025",
+    group: "Python & Data Science",
+  },
   { issuer: "CISCO", title: "Javascript Essentials 1", date: "NOV 2025", group: "Git & Frontend" },
-  { issuer: "MICROSOFT", title: "Introduction To Prompt Engineering Using Copilot", date: "OCT 2025", group: "AI & GenAI" },
-  { issuer: "GOOGLE CLOUD SKILLS BOOST", title: "Introduction To Generative AI Studio", date: "OCT 2025", group: "Google & Cloud" },
-  { issuer: "CODTECH IT SOLUTIONS", title: "Internship On C Programming", date: "OCT 2025", group: "Git & Frontend" },
-  { issuer: "GOOGLE CLOUD SKILLS BOOST", title: "Gemini Art Forge", date: "OCT 2025", group: "Google & Cloud" },
-  { issuer: "CSE KARUNYA", title: "Digital Campus 2.0 Hacksprint", date: "OCT 2025", id: "G-K_Hacks_2025_1352", group: "Git & Frontend" },
+  {
+    issuer: "MICROSOFT",
+    title: "Introduction To Prompt Engineering Using Copilot",
+    date: "OCT 2025",
+    group: "AI & GenAI",
+  },
+  {
+    issuer: "GOOGLE CLOUD SKILLS BOOST",
+    title: "Introduction To Generative AI Studio",
+    date: "OCT 2025",
+    group: "Google & Cloud",
+  },
+  {
+    issuer: "CODTECH IT SOLUTIONS",
+    title: "Internship On C Programming",
+    date: "OCT 2025",
+    group: "Git & Frontend",
+  },
+  {
+    issuer: "GOOGLE CLOUD SKILLS BOOST",
+    title: "Gemini Art Forge",
+    date: "OCT 2025",
+    group: "Google & Cloud",
+  },
+  {
+    issuer: "CSE KARUNYA",
+    title: "Digital Campus 2.0 Hacksprint",
+    date: "OCT 2025",
+    id: "G-K_Hacks_2025_1352",
+    group: "Git & Frontend",
+  },
   { issuer: "HACKERRANK", title: "CSS Basics", date: "OCT 2025", group: "Git & Frontend" },
-  { issuer: "MICROSOFT", title: "Introduction to Copilot for Startups", date: "OCT 2025", group: "AI & GenAI" },
-  { issuer: "GOOGLE CLOUD SKILLS BOOST", title: "Introduction To Generative AI", date: "OCT 2025", group: "Google & Cloud" },
-  { issuer: "SIMPLILEARN", title: "C Programming Basics", date: "OCT 2025", group: "Git & Frontend" },
-  { issuer: "OPENCV UNIVERSITY", title: "OpenCV Bootcamp", date: "OCT 2025", group: "Python & Data Science" },
-  { issuer: "OPENCV UNIVERSITY", title: "Python For Beginners", date: "OCT 2025", group: "Python & Data Science" },
+  {
+    issuer: "MICROSOFT",
+    title: "Introduction to Copilot for Startups",
+    date: "OCT 2025",
+    group: "AI & GenAI",
+  },
+  {
+    issuer: "GOOGLE CLOUD SKILLS BOOST",
+    title: "Introduction To Generative AI",
+    date: "OCT 2025",
+    group: "Google & Cloud",
+  },
+  {
+    issuer: "SIMPLILEARN",
+    title: "C Programming Basics",
+    date: "OCT 2025",
+    group: "Git & Frontend",
+  },
+  {
+    issuer: "OPENCV UNIVERSITY",
+    title: "OpenCV Bootcamp",
+    date: "OCT 2025",
+    group: "Python & Data Science",
+  },
+  {
+    issuer: "OPENCV UNIVERSITY",
+    title: "Python For Beginners",
+    date: "OCT 2025",
+    group: "Python & Data Science",
+  },
   { issuer: "INTEL", title: "AI APPRECIATE", date: "OCT 2025", group: "AI & GenAI" },
   { issuer: "INTEL", title: "AI AWARE", date: "OCT 2025", group: "AI & GenAI" },
   { issuer: "CISCO", title: "CSS Essentials", date: "SEP 2025", group: "Git & Frontend" },
   { issuer: "CISCO", title: "HTML Essentials", date: "SEP 2025", group: "Git & Frontend" },
-  { issuer: "UNIVERSITY OF HELSINKI", title: "Introduction to Artificial Intelligence", date: "AUG 2025", group: "AI & GenAI" },
+  {
+    issuer: "UNIVERSITY OF HELSINKI",
+    title: "Introduction to Artificial Intelligence",
+    date: "AUG 2025",
+    group: "AI & GenAI",
+  },
   { issuer: "KAGGLE", title: "Python", date: "AUG 2025", group: "Python & Data Science" },
-  { issuer: "KAGGLE", title: "Intro To Programming", date: "AUG 2025", group: "Python & Data Science" },
-  { issuer: "KAGGLE", title: "Intro To Machine Learning", date: "AUG 2025", group: "Python & Data Science" },
-  { issuer: "ORACLE", title: "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate", date: "AUG 2025", group: "Google & Cloud" },
+  {
+    issuer: "KAGGLE",
+    title: "Intro To Programming",
+    date: "AUG 2025",
+    group: "Python & Data Science",
+  },
+  {
+    issuer: "KAGGLE",
+    title: "Intro To Machine Learning",
+    date: "AUG 2025",
+    group: "Python & Data Science",
+  },
+  {
+    issuer: "ORACLE",
+    title: "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
+    date: "AUG 2025",
+    group: "Google & Cloud",
+  },
 ];
 
 /** Certificates with a scan attached float to the front of the grid. */
