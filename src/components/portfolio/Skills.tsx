@@ -28,9 +28,9 @@ export function Skills() {
   return (
     <Section
       id="skills"
-      label="Technical Stack"
+      label="Technical Expertise"
       title="Skills I build and ship with"
-      subtitle="Languages, web engineering, applied AI fundamentals and delivery tooling"
+      subtitle="Applied AI, software engineering, computer vision and intelligent systems"
     >
       <div className="glass relative overflow-hidden rounded-2xl px-4 py-6 sm:px-6">
         <div className="pointer-events-none absolute inset-0 dot-matrix opacity-60" />
