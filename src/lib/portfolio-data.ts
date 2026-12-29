@@ -452,6 +452,29 @@ export const PROJECTS: Project[] = [
     githubUrl: "https://github.com/Jivithesh-2007/LinkedLens",
     liveUrl: null,
   },
+  {
+    id: "jaron",
+    slug: "jaron",
+    spec: "SPEC_11",
+    category: "APPLIED AI",
+    title: "JARON — Voice-Controlled macOS AI Assistant",
+    tagline: "LOCAL VOICE AI ASSISTANT WITH A FLOATING 3D AVATAR",
+    description:
+      "Ask questions aloud or trigger Mac actions through a floating 3D avatar powered by local speech models and Ollama.",
+    overview:
+      "JARON is a voice-controlled personal AI assistant for macOS featuring an animated SwiftUI and SceneKit floating 3D avatar. It runs Silero VAD and Whisper Base English locally for speech detection and transcription, routes conversations through Ollama (Qwen3 4B Instruct) over LiveKit, synthesizes speech with Kokoro while driving jaw movement from playback volume, and stores explicit personal notes in SQLite.",
+    highlights: [
+      "Animated SwiftUI and SceneKit floating 3D avatar with wake-word ('Hey JARON'), continuous listen, and mute modes.",
+      "Local speech and LLM pipeline using Silero VAD, Whisper Base English, Kokoro TTS, and Ollama (Qwen3 4B Instruct) over LiveKit.",
+      "Immediate app and folder launching with one-time confirmation for uncertain matches, folder creation, volume changes, and searches.",
+      "Explicit SQLite memory commands (/remember, /memories, /forget) backed by unit, room, and voice test suites.",
+    ],
+    role: "macOS 3D avatar UI, local speech pipeline and agent integration",
+    status: "macOS prototype",
+    stack: ["SwiftUI", "Python", "Ollama", "SceneKit", "LiveKit", "Whisper", "Kokoro", "SQLite"],
+    githubUrl: null,
+    liveUrl: null,
+  },
 ];
 
 export type TimelineEntry = {
