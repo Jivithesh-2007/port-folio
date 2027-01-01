@@ -20,15 +20,20 @@ export function Section({
   const { ref, visible } = useReveal<HTMLDivElement>(0.05);
 
   return (
-    <section id={id} className={cn("relative scroll-mt-24 py-24 sm:py-32", className)}>
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <div ref={ref} data-visible={visible} className="reveal mb-14">
+    <section
+      id={id}
+      className={cn("relative scroll-mt-24 overflow-x-clip py-16 sm:py-28", className)}
+    >
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-8">
+        <div ref={ref} data-visible={visible} className="reveal mb-10 sm:mb-14">
           <p className="mono-label flex items-center gap-3 text-signal">
-            <span className="h-px w-10 bg-signal" />
+            <span className="h-px w-10 shrink-0 bg-signal" />
             {label}
           </p>
-          <h2 className="mt-4 text-3xl font-bold sm:text-5xl">{title}</h2>
-          {subtitle ? <p className="mono-label mt-3 text-muted-foreground">{subtitle}</p> : null}
+          <h2 className="mt-4 break-words text-2xl font-bold sm:text-5xl">{title}</h2>
+          {subtitle ? (
+            <p className="mono-label mt-3 break-words text-muted-foreground">{subtitle}</p>
+          ) : null}
         </div>
         {children}
       </div>

@@ -96,7 +96,7 @@ export function Projects({
           const remainingCount = project.stack.length - visibleStack.length;
 
           return (
-            <Reveal key={project.id} delay={i * 70} className="scene-3d">
+            <Reveal key={project.id} delay={i * 70} className="min-w-0">
               <button
                 type="button"
                 data-cursor="open"

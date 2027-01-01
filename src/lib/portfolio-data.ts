@@ -1,13 +1,13 @@
 import certAwsPrompt from "@/assets/certs/aws-prompt-engineering.png";
 import certIbmAiFundamentals from "@/assets/certs/ibm-ai-fundamentals.png";
 import certNptelLlms from "@/assets/certs/nptel-intro-llms.png";
-import certIntelAppreciate from "@/assets/certs/JIVITHESH A S_AI_APPRECIATE_CERTIFICATE.png";
-import certIbmIntroAi from "@/assets/certs/ibm-skillsbuild-intro-ai.png";
-import certGoogleCloudGenAi from "@/assets/certs/google-cloud-intro-genai.png";
-import certOpenCvPython from "@/assets/certs/opencv-python-beginners.png";
-import certGoogleGemini from "@/assets/certs/google-gemini-certified-student.png";
-import certMicrosoftCopilot from "@/assets/certs/microsoft-copilot-startups.png";
 import certOracleOciAi from "@/assets/certs/oracle-oci-ai-foundations.png";
+import certGoogleGemini from "@/assets/certs/google-gemini-certified-student.png";
+import certIbmIntroAi from "@/assets/certs/ibm-skillsbuild-intro-ai.png";
+import certElementsOfAi from "@/assets/certs/AI.png";
+import certIntelAppreciate from "@/assets/certs/JIVITHESH A S_AI_APPRECIATE_CERTIFICATE.png";
+import certOpenCvPython from "@/assets/certs/opencv-python-beginners.png";
+import certKodeKloudDocker from "@/assets/certs/Screenshot 2026-08-26 at 8.50.27 PM.png";
 import achPatent from "@/assets/certs/patent-design-490176-001.png";
 import achRobofest from "@/assets/certs/robofest-gujarat.jpg";
 
@@ -626,10 +626,10 @@ const CERT_IMAGES: Record<string, string> = {
   "ORACLE|Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate": certOracleOciAi,
   "GOOGLE|Gemini Certified Student": certGoogleGemini,
   "IBM SKILLSBUILD|Introduction to Artificial Intelligence": certIbmIntroAi,
-  "GOOGLE CLOUD SKILLS BOOST|Introduction To Generative AI": certGoogleCloudGenAi,
-  "MICROSOFT|Introduction to Copilot for Startups": certMicrosoftCopilot,
+  "UNIVERSITY OF HELSINKI|Introduction to Artificial Intelligence": certElementsOfAi,
   "INTEL|AI APPRECIATE": certIntelAppreciate,
   "OPENCV UNIVERSITY|Python For Beginners": certOpenCvPython,
+  "KODEKLOUD|Crash Course: Docker For Absolute Beginners": certKodeKloudDocker,
 };
 
 const CERTIFICATION_LIST: Certification[] = [

@@ -44,8 +44,8 @@ export function Certifications() {
   const total = FEATURED_CERTIFICATIONS.length + OTHER_CERTIFICATIONS.length;
   const activeFeatIdx = active
     ? FEATURED_CERTIFICATIONS.findIndex(
-        (c) => c.issuer === active.issuer && c.title === active.title,
-      )
+      (c) => c.issuer === active.issuer && c.title === active.title,
+    )
     : -1;
 
   return (
@@ -64,7 +64,7 @@ export function Certifications() {
 
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {FEATURED_CERTIFICATIONS.map((cert, i) => (
-          <Reveal key={`${cert.issuer}-${cert.title}`} delay={(i % 3) * 90} className="scene-3d">
+          <Reveal key={`${cert.issuer}-${cert.title}`} delay={(i % 3) * 90} className="min-w-0">
             <button
               onClick={() => setActive(cert)}
               className="cert-card group glass flex h-full w-full flex-col overflow-hidden rounded-2xl p-3 text-left"
@@ -74,21 +74,23 @@ export function Certifications() {
                   src={cert.image}
                   alt={`${cert.title} certificate issued by ${cert.issuer} to Jivithesh A S`}
                   loading="lazy"
-                  className="aspect-[4/3] w-full object-cover object-top transition-transform duration-[900ms] ease-out group-hover:scale-[1.08]"
+                  className="aspect-[4/3] w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/85 via-background/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                <span className="mono-label absolute bottom-3 left-1/2 inline-flex -translate-x-1/2 translate-y-3 items-center gap-1.5 rounded-full border border-signal/50 bg-background/80 px-3 py-1.5 text-signal opacity-0 backdrop-blur-md transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                <div className="absolute inset-0 bg-gradient-to-t from-background/85 via-background/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                <span className="mono-label absolute bottom-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-signal/50 bg-background/80 px-3 py-1.5 text-signal opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100">
                   <Expand className="h-3.5 w-3.5" />
                   View certificate
                 </span>
               </div>
 
-              <div className="relative px-3 pb-2 pt-4">
-                <div className="flex items-start justify-between gap-3">
-                  <p className="mono-label text-signal">{cert.issuer}</p>
-                  <span className="mono-label text-muted-foreground">{cert.date}</span>
+              <div className="relative w-full min-w-0 px-2 pb-2 pt-4 sm:px-3">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <p className="mono-label min-w-0 break-words text-signal">{cert.issuer}</p>
+                  <span className="mono-label shrink-0 text-muted-foreground">{cert.date}</span>
                 </div>
-                <h3 className="mt-3 font-display text-sm font-bold leading-snug">{cert.title}</h3>
+                <h3 className="mt-3 break-words font-display text-sm font-bold leading-snug">
+                  {cert.title}
+                </h3>
               </div>
             </button>
           </Reveal>
@@ -136,16 +138,18 @@ export function Certifications() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((cert, i) => (
-          <Reveal key={`${cert.issuer}-${cert.title}`} delay={(i % 6) * 60} className="scene-3d">
-            <article className="cert-card glass flex h-full flex-col justify-between rounded-2xl p-5">
-              <div className="relative">
+          <Reveal key={`${cert.issuer}-${cert.title}`} delay={(i % 6) * 60} className="min-w-0">
+            <article className="cert-card glass flex h-full min-w-0 flex-col justify-between rounded-2xl p-5">
+              <div className="relative min-w-0">
                 <div className="flex items-start justify-between gap-3">
-                  <p className="mono-label text-signal">{cert.issuer}</p>
-                  <span className="mono-label text-muted-foreground/60">
+                  <p className="mono-label min-w-0 break-words text-signal">{cert.issuer}</p>
+                  <span className="mono-label shrink-0 text-muted-foreground/60">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <h3 className="mt-3 font-display text-sm font-bold leading-snug">{cert.title}</h3>
+                <h3 className="mt-3 break-words font-display text-sm font-bold leading-snug">
+                  {cert.title}
+                </h3>
               </div>
               <div className="relative mt-6 flex items-end justify-between gap-3">
                 <span className="mono-label text-muted-foreground">{cert.date}</span>

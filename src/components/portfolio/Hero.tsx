@@ -191,8 +191,8 @@ export function Hero() {
       <div className="absolute inset-0 -z-20 drift-grid" />
       <div className="absolute inset-0 -z-20 dot-fade" />
 
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-5 pb-24 pt-32 sm:px-8 sm:pt-36 lg:grid-cols-[1.1fr_0.9fr]">
-        <div className="rise-in">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pb-16 pt-24 sm:gap-14 sm:px-8 sm:pb-24 sm:pt-36 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="rise-in min-w-0">
           <div className="glass-soft magnetic inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5">
             <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-signal" />
             <span className="mono-label text-muted-foreground">
