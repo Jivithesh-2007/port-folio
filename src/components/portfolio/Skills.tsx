@@ -224,9 +224,8 @@ export function Skills({ onSelectProject }: { onSelectProject?: (slug: string) =
 
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {SKILL_GROUPS.map((group, i) => (
-          <Reveal key={group.code} delay={i * 90} className="scene-3d">
+          <Reveal key={group.code} delay={i * 90}>
             <div className="cert-card group glass relative h-full rounded-2xl p-6">
-              <ModuleVisual code={group.code} />
               <div className="relative flex items-center justify-between">
                 <p className="mono-label text-signal">MODULE {group.code}</p>
                 <span className="h-1.5 w-1.5 rounded-full bg-signal" />

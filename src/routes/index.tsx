@@ -3,7 +3,6 @@ import { useCallback } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { PROJECTS } from "@/lib/portfolio-data";
 import { ExperienceProvider } from "@/components/experience/ExperienceProvider";
-import { InteractiveCursor } from "@/components/experience/InteractiveCursor";
 import { ScrollIndicator } from "@/components/experience/ScrollIndicator";
 import { CommandPalette } from "@/components/experience/CommandPalette";
 import { JaronAssistant } from "@/components/experience/JaronAssistant";
@@ -99,7 +98,6 @@ function Index() {
     <ExperienceProvider>
       <div className="min-h-screen bg-background">
         <Preloader />
-        <InteractiveCursor />
         <SiteNav />
         <ScrollIndicator />
         <main>

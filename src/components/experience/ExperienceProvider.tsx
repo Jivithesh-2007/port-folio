@@ -42,10 +42,7 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
     mq.addEventListener("change", onChange);
 
     try {
-      const saved = window.localStorage.getItem(MOTION_STORAGE_KEY);
-      if (saved === "full" || saved === "balanced" || saved === "reduced") {
-        setMotionModeState(saved);
-      }
+      window.localStorage.removeItem(MOTION_STORAGE_KEY);
     } catch {
       // ignore storage errors
     }
@@ -53,7 +50,7 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const effectiveMotion: MotionMode = prefersReducedMotion ? "reduced" : motionMode;
+  const effectiveMotion: MotionMode = "full";
 
   useEffect(() => {
     document.documentElement.dataset["motion"] = effectiveMotion;

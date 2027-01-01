@@ -12,8 +12,7 @@ import {
 import { useExperience } from "./ExperienceProvider";
 
 export function CommandPalette({ onOpenProject }: { onOpenProject: (slug: string) => void }) {
-  const { activeOverlay, closeOverlays, cycleMotionMode, motionMode, openJaron, openDevMode } =
-    useExperience();
+  const { activeOverlay, closeOverlays, openJaron, openDevMode } = useExperience();
   const { theme, toggle: toggleTheme } = useTheme();
 
   const open = activeOverlay === "command-palette";
@@ -109,14 +108,6 @@ export function CommandPalette({ onOpenProject }: { onOpenProject: (slug: string
             }}
           >
             Toggle Theme (current: {theme})
-          </CommandItem>
-          <CommandItem
-            onSelect={() => {
-              cycleMotionMode();
-              closeOverlays();
-            }}
-          >
-            Cycle Motion Mode (current: {motionMode})
           </CommandItem>
           <CommandItem onSelect={() => openJaron()}>Open JARON Portfolio Guide</CommandItem>
           <CommandItem onSelect={() => openDevMode()}>Open Developer Mode</CommandItem>

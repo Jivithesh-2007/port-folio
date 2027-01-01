@@ -1,34 +1,15 @@
-import certElementsOfAi from "@/assets/certs/AI.png";
-import certKaggleMl from "@/assets/certs/ML.png";
-import certKagglePython from "@/assets/certs/Python.jpg";
-import certGuviFullStack from "@/assets/certs/GUVI Certification.png";
+import certAwsPrompt from "@/assets/certs/aws-prompt-engineering.png";
+import certIbmAiFundamentals from "@/assets/certs/ibm-ai-fundamentals.png";
+import certNptelLlms from "@/assets/certs/nptel-intro-llms.png";
 import certIntelAppreciate from "@/assets/certs/JIVITHESH A S_AI_APPRECIATE_CERTIFICATE.png";
-import certIntelAware from "@/assets/certs/JIVITHESH A S_AI_AWARE_CERTIFICATE.png";
-import certDcPythonToolbox from "@/assets/certs/Screenshot 2026-08-26 at 8.32.21 PM.png";
-import certDcDataTypes from "@/assets/certs/Screenshot 2026-08-26 at 8.32.35 PM.png";
-import certDcIntermediatePython from "@/assets/certs/Screenshot 2026-08-26 at 8.32.46 PM.png";
-import certDcPythonFundamentals from "@/assets/certs/Screenshot 2026-08-26 at 8.32.57 PM.png";
-import certDcIntroPython from "@/assets/certs/Screenshot 2026-08-26 at 8.33.08 PM.png";
-import certDcGitFundamentals from "@/assets/certs/Screenshot 2026-08-26 at 8.33.18 PM.png";
-import certDcAdvancedGit from "@/assets/certs/Screenshot 2026-08-26 at 8.33.28 PM.png";
-import certDcGithubConcepts from "@/assets/certs/Screenshot 2026-08-26 at 8.33.38 PM.png";
-import certDcIntermediateGit from "@/assets/certs/Screenshot 2026-08-26 at 8.36.47 PM.png";
-import certDcIntroGit from "@/assets/certs/Screenshot 2026-08-26 at 8.36.58 PM.png";
-import certKodeKloudLinux from "@/assets/certs/Screenshot 2026-08-26 at 8.50.15 PM.png";
-import certKodeKloudDocker from "@/assets/certs/Screenshot 2026-08-26 at 8.50.27 PM.png";
-import certSimplilearnCopilot from "@/assets/certs/simplilearn-copilot-prompt-eng.png";
-import certCodtechC from "@/assets/certs/codtech-c-internship.png";
 import certIbmIntroAi from "@/assets/certs/ibm-skillsbuild-intro-ai.png";
 import certGoogleCloudGenAi from "@/assets/certs/google-cloud-intro-genai.png";
-import certIeeeMindSync from "@/assets/certs/ieee-mindsync.png";
 import certOpenCvPython from "@/assets/certs/opencv-python-beginners.png";
-import certEdutaClaudeAi from "@/assets/certs/eduta-claude-ai.png";
-import certHackerRankCss from "@/assets/certs/hackerrank-css-basics.png";
 import certGoogleGemini from "@/assets/certs/google-gemini-certified-student.png";
 import certMicrosoftCopilot from "@/assets/certs/microsoft-copilot-startups.png";
 import certOracleOciAi from "@/assets/certs/oracle-oci-ai-foundations.png";
-import achRobofest from "@/assets/certs/robofest-gujarat.png.asset.json";
-import { assetUrl } from "@/lib/asset-url";
+import achPatent from "@/assets/certs/patent-design-490176-001.png";
+import achRobofest from "@/assets/certs/robofest-gujarat.jpg";
 
 export const NAV_LINKS = [
   { id: "home", label: "Home" },
@@ -228,6 +209,22 @@ export type Achievement = {
 export const ACHIEVEMENTS: Achievement[] = [
   {
     code: "A_01",
+    title: "Registered Design Patent — Autonomous Robot",
+    org: "The Patent Office, Government of India",
+    date: "Feb 2026",
+    result: "Design No. 490176-001",
+    detail:
+      "Registered industrial design (Class 15-99: ROBOT, Design No. 490176-001) granted under the Designs Act, 2000 & Designs Rules, 2001 in collaboration with GUJCOST and Karunya Institute of Technology and Sciences.",
+    tags: ["Design Patent", "Robotics", "Class 15-99", "GUJCOST"],
+    image: achPatent,
+    highlights: [
+      "Design No. 490176-001 · Serial No. 257417 (Class 15-99: ROBOT).",
+      "Date of Registration: 07/02/2026 · Date of Issue: 08/10/2026.",
+      "Registered in the names of GUJCOST, Karunya Institute of Technology and Sciences, Dr. S. Jeba Priya, Trina Joan Lynus, Aswin Samuel A, Jivithesh A S, and Nishvanth S.",
+    ],
+  },
+  {
+    code: "A_02",
     title: "Aurelion 24-Hour Hackathon",
     org: "Karunya University — IEEE Computer Society & KITS ACM Student Chapter",
     date: "Feb 2026",
@@ -243,7 +240,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     ],
   },
   {
-    code: "A_02",
+    code: "A_03",
     title: "RoboFest Gujarat 5.0 Competition",
     org: "Gujarat Council on Science & Technology (GUJCOST), DST — Government of Gujarat",
     date: "Dec 2025",
@@ -251,7 +248,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     detail:
       "Advanced as a Round 2 (Level-II Proof of Concept) winner at Senior Level in the category Autonomous Underwater Vehicle Robot, held at the International Automobile Centre of Excellence, Gandhinagar.",
     tags: ["Autonomous Robotics", "AUV", "Proof of Concept", "Senior Level"],
-    image: assetUrl(achRobofest.url),
+    image: achRobofest,
     highlights: [
       "Round 2 (Level-II Proof of Concept) winner at Senior Level.",
       "Category: Autonomous Underwater Vehicle Robot.",
@@ -623,38 +620,39 @@ export type Certification = {
 };
 
 const CERT_IMAGES: Record<string, string> = {
-  "UNIVERSITY OF HELSINKI|Introduction to Artificial Intelligence": certElementsOfAi,
-  "KAGGLE|Intro To Machine Learning": certKaggleMl,
-  "KAGGLE|Python": certKagglePython,
-  "GUVI|Full-Stack Developer Roadmap": certGuviFullStack,
-  "INTEL|AI APPRECIATE": certIntelAppreciate,
-  "INTEL|AI AWARE": certIntelAware,
-  "DATACAMP|Python Toolbox": certDcPythonToolbox,
-  "DATACAMP|Data Types in Python": certDcDataTypes,
-  "DATACAMP|Intermediate Python for Developers": certDcIntermediatePython,
-  "DATACAMP|Python Programming Fundamentals": certDcPythonFundamentals,
-  "DATACAMP|Introduction to Python for Developers": certDcIntroPython,
-  "DATACAMP|Git Fundamentals": certDcGitFundamentals,
-  "DATACAMP|Advanced Git": certDcAdvancedGit,
-  "DATACAMP|Introduction to GitHub Concepts": certDcGithubConcepts,
-  "DATACAMP|Intermediate Git": certDcIntermediateGit,
-  "DATACAMP|Introduction to Git": certDcIntroGit,
-  "KODEKLOUD|Crash Course: Linux For Absolute Beginners": certKodeKloudLinux,
-  "KODEKLOUD|Crash Course: Docker For Absolute Beginners": certKodeKloudDocker,
-  "SIMPLILEARN|Introduction to Prompt Engineering with GitHub Copilot": certSimplilearnCopilot,
-  "CODTECH IT SOLUTIONS|Internship On C Programming": certCodtechC,
+  "AWS TRAINING & CERTIFICATION|Foundations of Prompt Engineering": certAwsPrompt,
+  "IBM SKILLSBUILD|Artificial Intelligence Fundamentals": certIbmAiFundamentals,
+  "NPTEL · IIT MADRAS|Introduction to Large Language Models (LLMs)": certNptelLlms,
+  "ORACLE|Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate": certOracleOciAi,
+  "GOOGLE|Gemini Certified Student": certGoogleGemini,
   "IBM SKILLSBUILD|Introduction to Artificial Intelligence": certIbmIntroAi,
   "GOOGLE CLOUD SKILLS BOOST|Introduction To Generative AI": certGoogleCloudGenAi,
-  "IEEE COMPUTER SOCIETY|MindSync": certIeeeMindSync,
-  "OPENCV UNIVERSITY|Python For Beginners": certOpenCvPython,
-  "EDUTA.ORG|Claude AI for Beginners: A Simple Guide to Getting Started": certEdutaClaudeAi,
-  "HACKERRANK|CSS Basics": certHackerRankCss,
-  "GOOGLE|Gemini Certified Student": certGoogleGemini,
   "MICROSOFT|Introduction to Copilot for Startups": certMicrosoftCopilot,
-  "ORACLE|Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate": certOracleOciAi,
+  "INTEL|AI APPRECIATE": certIntelAppreciate,
+  "OPENCV UNIVERSITY|Python For Beginners": certOpenCvPython,
 };
 
 const CERTIFICATION_LIST: Certification[] = [
+  {
+    issuer: "AWS TRAINING & CERTIFICATION",
+    title: "Foundations of Prompt Engineering",
+    date: "DEC 2026",
+    group: "AI & GenAI",
+  },
+  {
+    issuer: "IBM SKILLSBUILD",
+    title: "Artificial Intelligence Fundamentals",
+    date: "OCT 2026",
+    id: "28848e32-73df-4420-8385-e82fab60c341",
+    group: "AI & GenAI",
+  },
+  {
+    issuer: "NPTEL · IIT MADRAS",
+    title: "Introduction to Large Language Models (LLMs)",
+    date: "OCT 2026",
+    id: "NPTEL26CS171S762100098",
+    group: "AI & GenAI",
+  },
   {
     issuer: "KODEKLOUD",
     title: "Crash Course: Linux For Absolute Beginners",

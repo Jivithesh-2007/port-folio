@@ -12,7 +12,6 @@ import {
 import { toast } from "sonner";
 import { PROJECTS, type Project } from "@/lib/portfolio-data";
 import { cn } from "@/lib/utils";
-import { ProjectSignature } from "@/components/experience/previews/ProjectSignature";
 import { Modal } from "./Modal";
 import { Reveal, Section } from "./Section";
 
@@ -107,10 +106,7 @@ export function Projects({
                 <div className="relative flex h-full w-full flex-col">
                   <div className="flex items-center justify-between gap-3">
                     <span className="mono-label text-signal">{project.spec}</span>
-                    <div className="flex items-center gap-2">
-                      <ProjectSignature id={project.id} />
-                      <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal" />
-                    </div>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-signal" />
                   </div>
                   <span className="mono-label mt-3 inline-block w-fit rounded-full border border-border bg-secondary/60 px-2.5 py-1 text-muted-foreground">
                     {project.category}

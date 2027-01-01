@@ -1,9 +1,6 @@
 import { ArrowDown, ArrowUpRight, FileText, Mail } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import avatar from "@/assets/avatar.png.asset.json";
-import { assetUrl } from "@/lib/asset-url";
-import { useTilt } from "@/hooks/use-motion";
-import { NeuralField } from "@/components/experience/NeuralField";
+import avatar from "@/assets/IMG_20261231_090526.jpg";
 import { useExperience } from "@/components/experience/ExperienceProvider";
 import { cn } from "@/lib/utils";
 
@@ -167,7 +164,6 @@ export function Hero() {
   const [portraitMode, setPortraitMode] = useState<PortraitMode>("PROFILE");
   const [sigRipple, setSigRipple] = useState(false);
   const sectionRef = useRef<HTMLElement | null>(null);
-  const tiltRef = useTilt<HTMLDivElement>(effectiveMotion === "full" ? 6 : 0);
 
   const role = useRoleCycle(ROLES, !heroInView || effectiveMotion === "reduced");
 
@@ -194,9 +190,6 @@ export function Hero() {
     >
       <div className="absolute inset-0 -z-20 drift-grid" />
       <div className="absolute inset-0 -z-20 dot-fade" />
-      <NeuralField className="pointer-events-none absolute inset-0 -z-10 h-full w-full" />
-      <div className="glow-orb float-slow -left-32 top-24 -z-10 h-80 w-80 bg-signal/20" />
-      <div className="glow-orb float-fast -right-24 bottom-16 -z-10 h-96 w-96 bg-foreground/10 [animation-delay:2.5s]" />
 
       <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-5 pb-24 pt-32 sm:px-8 sm:pt-36 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="rise-in">
@@ -279,27 +272,15 @@ export function Hero() {
           </div>
 
           <div className="mt-14 flex items-center gap-3 text-muted-foreground">
-            <ArrowDown className="h-4 w-4 animate-bounce" />
+            <ArrowDown className="h-4 w-4" />
             <span className="mono-label">Scroll to explore · Press ⌘K for command palette</span>
           </div>
         </div>
 
-        <div className="scene-3d">
-          <div ref={tiltRef} className="tilt-3d relative mx-auto max-w-sm">
-            <div className="spin-slow absolute -inset-10 rounded-full border border-dashed border-border" />
-            <div className="orbit-reverse absolute -inset-16 rounded-full border border-border/60" />
-            <div className="orbit-ring absolute -inset-16">
-              <span className="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-signal shadow-[0_0_20px_var(--signal)]" />
-              <span className="absolute bottom-0 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-foreground/50" />
-            </div>
-            <div className="orbit-reverse absolute -inset-24 hidden sm:block">
-              <span className="absolute left-0 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-signal/70" />
-            </div>
-            <div className="breathe pointer-events-none absolute -inset-6 -z-10 rounded-full bg-signal/10 blur-3xl" />
-
-            <div className="glass group shine-hover float-slow relative overflow-hidden rounded-3xl p-5">
-              <div className="pointer-events-none absolute inset-0 ring-sweep opacity-15" />
-              <div className="pointer-events-none absolute inset-0 dot-matrix opacity-30" />
+        <div>
+          <div className="relative mx-auto max-w-sm">
+            <div className="glass group relative overflow-hidden rounded-3xl p-5">
+              <div className="pointer-events-none absolute inset-0 dot-matrix opacity-25" />
 
               <div className="mono-label relative flex items-center justify-between text-muted-foreground">
                 <span className="inline-flex items-center gap-2 text-signal">
@@ -324,14 +305,12 @@ export function Hero() {
                 {portraitMode === "PROFILE" ? (
                   <div className="relative overflow-hidden rounded-2xl border border-border bg-surface-2">
                     <img
-                      src={assetUrl(avatar.url)}
-                      alt="Portrait of Jivithesh A S, full stack developer and robotics enthusiast"
+                      src={avatar}
+                      alt="Portrait of Jivithesh A S"
                       width={512}
                       height={512}
-                      className="aspect-square h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
+                      className="aspect-square h-full w-full object-cover object-top"
                     />
-                    <span className="scan-sweep pointer-events-none absolute inset-x-0 h-24" />
-                    <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/45 via-transparent to-transparent" />
                   </div>
                 ) : portraitMode === "NETWORK" ? (
                   <PortraitNetworkVisual />

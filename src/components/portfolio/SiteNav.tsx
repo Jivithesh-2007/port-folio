@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FileText, Menu, Moon, Search, Sparkles, Sun, X } from "lucide-react";
+import { FileText, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { NAV_LINKS } from "@/lib/portfolio-data";
 import { useActiveSection, useScrollProgress } from "@/hooks/use-motion";
 import { useTheme } from "@/hooks/use-theme";
@@ -14,7 +14,7 @@ export function SiteNav() {
   const active = useActiveSection(SECTION_IDS);
   const progress = useScrollProgress();
   const { theme, toggle } = useTheme();
-  const { openCommandPalette, cycleMotionMode, motionMode } = useExperience();
+  const { openCommandPalette } = useExperience();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -33,7 +33,7 @@ export function SiteNav() {
             : "border-b border-transparent",
         )}
       >
-        <nav className="mx-auto flex w-full max-w-5xl items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6 sm:py-4">
+        <nav className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8 sm:py-4 lg:px-10">
           <a href="#home" className="group flex min-w-0 shrink-0 items-center gap-2">
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-signal/40 bg-signal/10 font-mono text-xs font-bold text-signal transition-transform duration-500 group-hover:rotate-[360deg] sm:h-9 sm:w-9 sm:text-sm">
               J
@@ -69,17 +69,6 @@ export function SiteNav() {
             >
               <Search className="h-3.5 w-3.5" />
               <span className="hidden xl:inline">⌘K</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={cycleMotionMode}
-              aria-label={`Motion preference: ${motionMode}. Click to cycle.`}
-              title={`Motion: ${motionMode}`}
-              className="hidden h-8 items-center gap-1 rounded-full border border-border bg-card/70 px-2.5 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:border-signal/60 hover:text-signal sm:inline-flex sm:h-9"
-            >
-              <Sparkles className="h-3 w-3 text-signal" />
-              <span className="hidden xl:inline">{motionMode}</span>
             </button>
 
             <a
