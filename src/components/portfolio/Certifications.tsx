@@ -44,8 +44,8 @@ export function Certifications() {
   const total = FEATURED_CERTIFICATIONS.length + OTHER_CERTIFICATIONS.length;
   const activeFeatIdx = active
     ? FEATURED_CERTIFICATIONS.findIndex(
-      (c) => c.issuer === active.issuer && c.title === active.title,
-    )
+        (c) => c.issuer === active.issuer && c.title === active.title,
+      )
     : -1;
 
   return (
